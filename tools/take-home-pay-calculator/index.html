@@ -749,7 +749,7 @@
     .months { display: grid; gap: 0 1rem; grid-template-columns: 1fr 1fr; }
     @media (min-width: 560px) { .months { grid-template-columns: 1fr 1fr 1fr; } }
     .months .field { margin-bottom: 0.8rem; }
-    #out-msg:empty { display: none; }
+    #out-msg:empty, #year-note:empty { display: none; }
     .result-value { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
     @media (max-width: 559px) {
       .result-row { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
@@ -818,6 +818,12 @@ details.how[open] summary::after{content:"×"}
             <select id="region" name="region"><option value="ruk">England, Wales or Northern Ireland</option><option value="scotland">Scotland</option></select>
             <span class="err" id="region-err" role="alert"></span>
           </div>
+          <div class="field" id="f-year">
+            <label for="year">Tax year</label>
+            <select id="year" name="year"><option value="2026-27" selected>2026/27</option><option value="2027-28">2027/28 (proposed)</option></select>
+            <span class="hint" id="year-hint">2026/27 stays selected until 6 April 2027. The 2027/28 Scottish bands are a proposal.</span>
+            <p class="note" id="year-note"></p>
+          </div>
         </div>
       </section>
       <section class="card" aria-labelledby="s2">
@@ -862,6 +868,7 @@ details.how[open] summary::after{content:"×"}
         </table>
       </div>
       <p class="summary" id="out-relief"></p>
+      <p class="summary" id="scotland-compare"></p>
       <p class="below">Worked out for the whole year with a standard tax code. Your payslips can differ a little each month.</p>
     </section>
 <aside class="ps-offer" id="cta-main" data-cta hidden aria-labelledby="ps-offer-h"><h2 id="ps-offer-h">Plan your money for the year</h2>
@@ -887,6 +894,8 @@ details.how[open] summary::after{content:"×"}
             <tr><td>Personal Allowance</td><td>£12,570</td></tr>
             <tr><td>England, Wales and Northern Ireland</td><td>20% to £50,270, 40% to £125,140, 45% above</td></tr>
             <tr><td>Scotland</td><td>19% to £16,537, 20% to £29,526, 21% to £43,662, 42% to £75,000, 45% to £125,140, 48% above</td></tr>
+            <tr><td>Scotland 2027/28 (proposed)</td><td>19% to £16,676, 20% to £30,117, 21% to £43,662, 42% to £75,000, 45% to £125,140, 48% above. Not law until the Scottish rate resolution passes.</td></tr>
+            <tr><td>Rest of UK 2027/28</td><td>20% to £50,270, 40% to £125,140, 45% above. Confirmed in Budget 2026 Annex A. Same thresholds and rates as 2026/27.</td></tr>
             <tr><td>Employee National Insurance</td><td>8% from £12,570 to £50,270, 2% above</td></tr>
             <tr><td>Student loan Plan 1, 2, 4, 5</td><td>9% over £26,900, £29,385, £33,795, £25,000</td></tr>
             <tr><td>Postgraduate Loan</td><td>6% over £21,000</td></tr>
@@ -899,8 +908,10 @@ details.how[open] summary::after{content:"×"}
         <li><a href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027" rel="noopener">Rates and thresholds for employers 2026 to 2027 (GOV.UK)</a></li>
         <li><a href="https://www.gov.uk/scottish-income-tax" rel="noopener">Scottish Income Tax (GOV.UK)</a></li>
         <li><a href="https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief" rel="noopener">Tax on your private pension contributions: tax relief (GOV.UK)</a></li>
+        <li><a href="https://www.gov.scot/publications/scottish-income-tax-2027-to-2028-technical-factsheet/" rel="noopener">Scottish Income Tax 2027 to 2028: technical factsheet (gov.scot)</a></li>
+        <li><a href="https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances" rel="noopener">Budget 2026 Annex A, rates and allowances (GOV.UK)</a></li>
       </ul>
-      <p>Checked on 20 October 2026.</p>
+      <p>2026/27 rates checked on 20 October 2026. The 2027/28 Scottish proposal and the rest of UK 2027/28 confirmation checked on 4 December 2026.</p>
     </section>
 
     <section class="prose" id="faq" aria-labelledby="faq-h">
@@ -914,6 +925,7 @@ details.how[open] summary::after{content:"×"}
     <section class="prose" id="related" aria-labelledby="rel-h">
       <h2 id="rel-h">Related</h2>
       <div class="related">
+        <a href="../scottish-landlord-tax-calculator/">Scottish landlord tax calculator 2027/28<span>See the tax on your rental profit under 2026/27 rules and the proposed property rates.</span></a>
         <a href="../plan-2-student-loan-freeze-calculator/">Plan 2 student loan freeze calculator<span>See how much more you repay while the £29,385 threshold is frozen from April 2027.</span></a>
         <a href="../">All free UK calculators<span>The full list of Plain Sums calculators. No sign up, nothing leaves your browser.</span></a>
         <a href="../../templates/">Spreadsheet templates<span>Excel and Google Sheets templates for UK records and money.</span></a>
