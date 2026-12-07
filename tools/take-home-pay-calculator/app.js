@@ -13,9 +13,17 @@ const TAKE_HOME_PRODUCT_REF = 'ps-uk-take-home-pay';
     el.querySelectorAll("[data-cta-link]").forEach(function (a) { a.setAttribute("href", href); });
     el.hidden = false;
   });
-  // one column per config, so a second set of rates shows side by side
-  var head = $("out-head");
-  P.CONFIGS.forEach(function (c) { var th = document.createElement("th"); th.scope = "col"; th.className = "num"; th.textContent = c.label; head.appendChild(th); });
+  var year = $("year");
+  if (year && P.defaultYearId) year.value = P.defaultYearId(new Date());
+  function selectedConfig() {
+    var id = year ? year.value : P.defaultYearId(new Date());
+    return P.configById ? P.configById(id) : P.CONFIGS[0];
+  }
+  function renderHead(cfg) {
+    var head = $("out-head");
+    while (head.children.length > 1) head.removeChild(head.lastChild);
+    var th = document.createElement("th"); th.scope = "col"; th.className = "num"; th.textContent = cfg.label; head.appendChild(th);
+  }
   var ROWS = [
     ["Pay before tax", function (r) { return r.salary; }],
     ["Salary sacrifice pension", function (r) { return -r.sacrifice; }, function (r) { return r.sacrifice > 0; }],
@@ -28,13 +36,19 @@ const TAKE_HOME_PRODUCT_REF = 'ps-uk-take-home-pay';
   ];
   function run() {
     var input = { salary: $("salary").value, region: $("region").value, plan: $("plan").value, postgrad: $("postgrad").checked, pensionPct: $("pensionPct").value, pensionType: $("pensionType").value };
-    var all = P.calculateAll(input), r = all[0];
+    var cfg = selectedConfig();
+    renderHead(cfg);
+    var r = P.calculate(input, cfg);
+    var all = [r];
+    var note = $("year-note");
+    if (note) note.textContent = cfg.proposed ? "Proposed rates, not law until the Scottish rate resolution passes. This choice changes the Scottish bands. Rest of UK Income Tax for 2027/28 is the confirmed Budget 2026 figure, and it matches 2026/27." : "";
     ["salary", "pensionPct"].forEach(function (id) {
       var m = r.error && r.errors[id] ? r.errors[id] : ""; $(id + "-err").textContent = m;
       if (m) $(id).setAttribute("aria-invalid", "true"); else $(id).removeAttribute("aria-invalid");
     });
     var msg = $("out-msg");
-    if (r.error) { $("out-wrap").hidden = true; msg.hidden = false; msg.textContent = r.errors.salary && $("salary").value === "" ? "Type in your yearly pay to see your take home pay." : "Check the boxes marked above to see your answer."; $("out-month").textContent = ""; $("out-sub").textContent = ""; $("out-relief").textContent = ""; return; }
+    var compare = $("scotland-compare");
+    if (r.error) { $("out-wrap").hidden = true; msg.hidden = false; msg.textContent = r.errors.salary && $("salary").value === "" ? "Type in your yearly pay to see your take home pay." : "Check the boxes marked above to see your answer."; $("out-month").textContent = ""; $("out-sub").textContent = ""; $("out-relief").textContent = ""; if (compare) compare.textContent = ""; return; }
     msg.hidden = true; $("out-wrap").hidden = false;
     $("out-month").textContent = gbp(r.takeHome / 12);
     $("out-sub").textContent = gbp(r.takeHome) + " a year, " + gbp(r.takeHome / 52) + " a week";
@@ -47,6 +61,7 @@ const TAKE_HOME_PRODUCT_REF = 'ps-uk-take-home-pay';
       tb.appendChild(tr);
     });
     $("out-relief").textContent = r.extraRelief > 0.004 ? "You could claim about " + gbp(r.extraRelief) + " more tax relief on your pension from HMRC. That would make your take home " + gbp(r.takeHomeAfterClaim) + " for the year." : "";
+    if (compare && P.compareScotland) compare.textContent = P.scotlandCompareSentence(P.compareScotland(input));
   }
   $("pay-form").addEventListener("input", run);
   $("pay-form").addEventListener("change", run);
