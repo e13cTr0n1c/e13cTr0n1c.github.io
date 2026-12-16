@@ -1,6 +1,7 @@
-/* Do I need a TV Licence? Decision logic, 2028 proposal text, and streaming totals.
+/* Do I need a TV Licence? Decision logic, 2028 household fee comparison, and streaming totals.
    No DOM. Works in the browser (window.TvLicence) and in Node (require).
-   Fees checked on 29 November 2026. Colour £180.00. Black and white £60.50.
+   Today's fees checked on 29 November 2026. Colour £180.00. Black and white £60.50.
+   The £186 rise and the proposed £150 household fee are from the BBC on 16 December 2026.
    TV Licensing leaflet LFAQ-SLT-04-26-HI-WEB, and GOV.UK. */
 (function (root) {
   "use strict";
@@ -11,6 +12,12 @@
     blackAndWhitePence: 6050,
     blindPercent: 50,
     arcPossiblePence: 750,
+    proposal: {
+      checkedOn: "2026-12-16",
+      april2027Pence: 18600,
+      household2028Pence: 15000,
+      source: "https://www.bbc.co.uk/news/articles/cqgklvze1lp2o"
+    },
     sources: {
       leaflet: "https://www.tvlicensing.co.uk/ss/Satellite?blobcol=urldata&blobheadername1=content-type&blobheadervalue1=application%2Fpdf&blobkey=id&blobtable=MungoBlobs&blobwhere=1370006805196&ssbinary=true",
       forYourHome: "https://www.tvlicensing.co.uk/check-if-you-need-one/for-your-home",
@@ -18,8 +25,7 @@
       waysToPay: "https://www.tvlicensing.co.uk/pay-for-your-tv-licence/ways-to-pay",
       govLicence: "https://www.gov.uk/find-licences/tv-licence",
       govFee: "https://www.gov.uk/government/news/cost-of-tv-licence-fee-set-for-202627",
-      telegraph: "https://www.telegraph.co.uk/news/2026/11/29/netflix-amazon-disney-viewers-pay-towards-bbc-licence-fee/",
-      times: "https://www.thetimes.com/uk/media/article/netflix-viewers-pay-bbc-licence-fee-8jzj0ql68"
+      bbc: "https://www.bbc.co.uk/news/articles/cqgklvze1lp2o"
     }
   };
 
@@ -38,8 +44,6 @@
     { id: "bbcRadio", name: "BBC radio", group: "exempt" },
     { id: "bbcNews", name: "BBC news", group: "exempt" }
   ];
-
-  var NAMED_LIST = "Netflix, Prime Video, Disney+, NOW, Paramount+, HBO Max and Discovery+";
 
   function formatPounds(pence) {
     var n = Math.abs(Math.round(Number(pence)));
@@ -293,38 +297,91 @@
     return result;
   }
 
-  function explainServices(ids) {
-    var named = [];
-    var exempt = [];
-    var unnamed = [];
-    (ids || []).forEach(function (id) {
-      var service = serviceById(id);
-      if (!service) return;
-      if (service.group === "named") named.push(service.name);
-      else if (service.group === "exempt") exempt.push(service.name);
-      else unnamed.push(service.name);
-    });
-    var paragraphs = [];
-    if (named.length) {
-      paragraphs.push("You ticked " + joinNames(named) + ". The Telegraph reported on 29 November 2026 that subscribers to " + NAMED_LIST + " could be asked to contribute towards the BBC licence fee, even if they never watch BBC programmes. It reported that this would not start before 2028, and that Lisa Nandy is expected to set it out in the BBC Charter White Paper before Christmas. The paper reported that the department has said no final decision has been made. I am not showing a price for this, because none has been set.");
-    }
-    if (exempt.length) {
-      paragraphs.push("You ticked " + joinNames(exempt) + ". The Telegraph reported that YouTube, social video such as TikTok and Instagram, BBC radio and BBC news sites would stay outside the plan. That is a press report, not a decision.");
-    }
-    if (unnamed.length) {
-      paragraphs.push("You ticked " + joinNames(unnamed) + ". The Telegraph report I read did not name " + joinNames(unnamed) + ". I cannot say whether a future plan would include " + (unnamed.length === 1 ? "it" : "them") + ".");
-    }
-    if (!paragraphs.length) {
-      paragraphs.push("Tick the services you use. I will tell you what the press reports of 29 November 2026 said about them. I will not invent a price.");
-    }
-    return {
-      banner: "Proposal, not law. Details unknown.",
-      updateNote: "I will update this page when the White Paper is published.",
-      paragraphs: paragraphs,
-      named: named,
-      exempt: exempt,
-      unnamed: unnamed
+  function proposalNotes() {
+    return [
+      "This is a proposal. Parliament still has to pass it. Concessions for 2028 are not confirmed yet.",
+      "The BBC reported that people who might struggle to pay will get help, and that enforcement would stay inside the existing system. I do not have the rules for that help.",
+      "A black and white licence is £60.50 under today's rules. The proposal does not set a separate black and white fee."
+    ];
+  }
+
+  function householdChange(checkResult, set) {
+    var now = FEES.colourPence;
+    var next = FEES.proposal.april2027Pence;
+    var proposed = FEES.proposal.household2028Pence;
+    var lessNow = now - proposed;
+    var lessNext = next - proposed;
+    var bw = set === "blackAndWhite";
+    var banner = "A proposal. Parliament still has to pass it.";
+    var base = {
+      ok: true,
+      banner: banner,
+      nowPence: now,
+      april2027Pence: next,
+      household2028Pence: proposed,
+      lessThanNowPence: lessNow,
+      lessThanNextPence: lessNext,
+      moreFromZeroPence: proposed
     };
+    var colourLine = "You'd pay £30 less a year than £180, and £36 less a year than £186.";
+    var zeroLine = "You'd pay £150 more a year, from £0 to £150.";
+    var riseLine = "The BBC reported on 16 December 2026 that the colour fee is due to rise to £186 next year. I am counting that rise from April 2027.";
+    var planLine = "The government proposes a £150 a year fee for every household from 2028, the start of the new BBC charter, if Parliament passes it.";
+
+    if (!checkResult || !checkResult.ok) {
+      base.ok = false;
+      base.outcome = "waiting";
+      base.paragraphs = ["Answer the questions above and I will say whether you'd pay more or less.", riseLine, planLine, colourLine, zeroLine].concat(proposalNotes());
+      base.share = "";
+      return base;
+    }
+
+    if (checkResult.verdict === "dont") {
+      base.outcome = "more";
+      base.paragraphs = [
+        "You likely do not need a TV Licence today. The fee for that is £0. That includes on demand viewing only, with no live TV and no BBC iPlayer.",
+        planLine,
+        zeroLine
+      ].concat(proposalNotes());
+      base.share = "You'd pay £150 more a year, from £0 to £150, if Parliament passes the household fee.";
+      return base;
+    }
+
+    if (checkResult.verdict === "check") {
+      base.outcome = "check";
+      base.paragraphs = [
+        "I need a clear yes or no on live TV and BBC iPlayer before I can say whether you'd pay more or less.",
+        "If you need a colour licence, you'd pay £30 less a year than £180, and £36 less a year than £186.",
+        "If you do not need a licence today, you'd pay £150 more a year, from £0 to £150.",
+        riseLine,
+        planLine
+      ].concat(proposalNotes());
+      base.share = "I need a clear answer on live TV and BBC iPlayer before I can say whether you'd pay more or less. The proposal is £150, and Parliament still has to pass it.";
+      return base;
+    }
+
+    var fullColour = checkResult.feePence === now && !bw;
+    base.outcome = fullColour ? "less" : "lessWithCaveat";
+    base.paragraphs = [
+      "You likely need a TV Licence today.",
+      riseLine,
+      planLine,
+      colourLine
+    ];
+    if (!fullColour) {
+      base.paragraphs.push("Those £30 and £36 figures are for a household that pays the full colour fee. Your answer today is not that full fee. Concessions for 2028 are not confirmed, so I am not moving today's concession onto the £150.");
+    }
+    if (bw) {
+      base.paragraphs.push("Under today's rules the black and white fee is £60.50. I am not turning that into a 2028 price.");
+    }
+    if (checkResult.feePence === 0) {
+      base.paragraphs.push("The fee today can be £0. I am not saying the £150 household fee would still be free.");
+    }
+    base.paragraphs = base.paragraphs.concat(proposalNotes());
+    base.share = fullColour
+      ? "You'd pay £30 less a year than £180, and £36 less than £186, if Parliament passes the £150 household fee."
+      : "On a full colour licence you'd pay £30 less than £180 and £36 less than £186. Your concession is not confirmed for 2028, and Parliament still has to pass the £150 fee.";
+    return base;
   }
 
   function parseMonthly(raw) {
@@ -393,13 +450,14 @@
     };
   }
 
-  function resultLine(checkResult, auditResult) {
+  function resultLine(checkResult, auditResult, set) {
     if (!checkResult || !checkResult.ok) return "";
     var parts = [checkResult.share];
     if (auditResult && auditResult.ok && auditResult.share && auditResult.counted && auditResult.counted.length) {
       parts.push(auditResult.share);
     }
-    parts.push("The 2028 streaming idea is a proposal, not law. Details are unknown.");
+    var change = householdChange(checkResult, set);
+    if (change.share) parts.push(change.share);
     return parts.join(" ");
   }
 
@@ -409,7 +467,7 @@
     formatPounds: formatPounds,
     joinNames: joinNames,
     check: check,
-    explainServices: explainServices,
+    householdChange: householdChange,
     auditSpend: auditSpend,
     parseMonthly: parseMonthly,
     resultLine: resultLine

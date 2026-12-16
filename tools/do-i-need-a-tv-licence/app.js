@@ -73,9 +73,9 @@
       });
     }
 
-    var proposal = T.explainServices(selectedServices());
-    $("proposal-banner-title").textContent = proposal.banner;
-    fillList("proposal-out", proposal.paragraphs);
+    var change = T.householdChange(result.ok ? result : { ok: false }, pick("set"));
+    $("proposal-banner-title").textContent = change.banner;
+    fillList("change-out", change.paragraphs);
 
     var audit = T.auditSpend(readItems());
     if (!audit.ok) {
@@ -87,7 +87,7 @@
       $("year-total").textContent = audit.counted.length ? audit.yearlyText : "£0.00";
       $("spend-note").textContent = audit.share;
     }
-    $("share-line").textContent = result.ok ? T.resultLine(result, audit.ok ? audit : null) : "";
+    $("share-line").textContent = result.ok ? T.resultLine(result, audit.ok ? audit : null, pick("set")) : "";
     $("copy-status").textContent = "";
   }
 

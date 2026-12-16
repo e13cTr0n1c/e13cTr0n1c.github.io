@@ -30,6 +30,12 @@ eq(T.FEES.colourPence, 18000, "colour fee");
 eq(T.FEES.blackAndWhitePence, 6050, "black and white fee");
 eq(T.FEES.blindPercent, 50, "blind percent");
 eq(T.FEES.arcPossiblePence, 750, "care home fee published as possible");
+eq(T.FEES.proposal.checkedOn, "2026-12-16", "proposal date");
+eq(T.FEES.proposal.april2027Pence, 18600, "April 2027 colour fee");
+eq(T.FEES.proposal.household2028Pence, 15000, "proposed household fee");
+eq(T.FEES.colourPence - T.FEES.proposal.household2028Pence, 3000, "£30 less than now");
+eq(T.FEES.proposal.april2027Pence - T.FEES.proposal.household2028Pence, 3600, "£36 less than April 2027");
+assert.ok(T.FEES.sources.bbc.indexOf("bbc.co.uk/news/articles/cqgklvze1lp2o") !== -1);
 eq(T.formatPounds(18000), "£180.00");
 eq(T.formatPounds(6050), "£60.50");
 eq(T.formatPounds(9000), "£90.00");
@@ -38,8 +44,6 @@ eq(T.formatPounds(0), "£0.00");
 assert.ok(T.FEES.sources.leaflet.indexOf("tvlicensing.co.uk") !== -1);
 assert.ok(T.FEES.sources.govLicence.indexOf("www.gov.uk/find-licences/tv-licence") !== -1);
 assert.ok(T.FEES.sources.govFee.indexOf("cost-of-tv-licence-fee-set-for-202627") !== -1);
-assert.ok(T.FEES.sources.telegraph.indexOf("telegraph.co.uk") !== -1);
-assert.ok(T.FEES.sources.times.indexOf("thetimes.com") !== -1);
 
 var missing = T.check({});
 eq(missing.ok, false);
@@ -159,41 +163,58 @@ eq(ageUnsure.feePence, 18000);
 eq(ageUnsure.feeCertain, false);
 scanResult(ageUnsure, "age unsure");
 
-var emptyProposal = T.explainServices([]);
-eq(emptyProposal.banner, "Proposal, not law. Details unknown.");
-eq(emptyProposal.updateNote, "I will update this page when the White Paper is published.");
-emptyProposal.paragraphs.forEach(function (p) {
-  noDash(p, "empty proposal");
-  assert.ok(p.indexOf("£") === -1, "proposal must not state a price");
-});
+function scanChange(change, msg) {
+  noDash(change.banner, msg + " banner");
+  noDash(change.share, msg + " share");
+  change.paragraphs.forEach(function (p, i) { noDash(p, msg + " paragraph " + i); });
+}
 
-var named = T.explainServices(["netflix", "disney", "now"]);
-eq(named.named.length, 3);
-assert.ok(named.paragraphs[0].indexOf("2028") !== -1);
-assert.ok(named.paragraphs[0].indexOf("Lisa Nandy") !== -1);
-assert.ok(named.paragraphs[0].indexOf("no final decision") !== -1);
-assert.ok(named.paragraphs[0].indexOf("none has been set") !== -1);
-assert.ok(named.paragraphs[0].indexOf("£") === -1);
-named.paragraphs.forEach(function (p) { noDash(p, "named proposal"); });
+var less = T.householdChange(live, "colour");
+eq(less.outcome, "less");
+eq(less.lessThanNowPence, 3000);
+eq(less.lessThanNextPence, 3600);
+eq(less.banner, "A proposal. Parliament still has to pass it.");
+assert.ok(less.paragraphs.join(" ").indexOf("£30 less") !== -1);
+assert.ok(less.paragraphs.join(" ").indexOf("£36 less") !== -1);
+assert.ok(less.share.indexOf("£30 less") !== -1);
+assert.ok(less.share.indexOf("£36 less") !== -1);
+assert.ok(less.paragraphs.join(" ").indexOf("not confirmed") !== -1);
+scanChange(less, "full colour");
 
-var exempt = T.explainServices(["youtube", "tiktok", "bbcRadio", "bbcNews"]);
-assert.ok(exempt.paragraphs[0].indexOf("YouTube") !== -1);
-assert.ok(exempt.paragraphs[0].indexOf("BBC news") !== -1);
-assert.ok(exempt.paragraphs[0].indexOf("press report") !== -1);
-assert.ok(exempt.paragraphs[0].indexOf("£") === -1);
-exempt.paragraphs.forEach(function (p) { noDash(p, "exempt proposal"); });
+var fromZero = T.householdChange(netflixOnly, "colour");
+eq(fromZero.outcome, "more");
+eq(fromZero.moreFromZeroPence, 15000);
+assert.ok(fromZero.paragraphs.join(" ").indexOf("from £0 to £150") !== -1);
+assert.ok(fromZero.share.indexOf("£150 more") !== -1);
+scanChange(fromZero, "no licence today");
 
-var apple = T.explainServices(["apple"]);
-assert.ok(apple.paragraphs[0].indexOf("did not name") !== -1);
-assert.ok(apple.paragraphs[0].indexOf("£") === -1);
-noDash(apple.paragraphs[0], "unnamed proposal");
+var unsureChange = T.householdChange(unsureLive, "colour");
+eq(unsureChange.outcome, "check");
+assert.ok(unsureChange.paragraphs.join(" ").indexOf("£30 less") !== -1);
+assert.ok(unsureChange.paragraphs.join(" ").indexOf("from £0 to £150") !== -1);
+scanChange(unsureChange, "need to check");
 
-var mixed = T.explainServices(["prime", "instagram", "apple", "not-a-service"]);
-eq(mixed.paragraphs.length, 3);
-mixed.paragraphs.forEach(function (p) {
-  noDash(p, "mixed proposal");
-  assert.ok(p.indexOf("£") === -1);
-});
+var blindChange = T.householdChange(blindColour, "colour");
+eq(blindChange.outcome, "lessWithCaveat");
+assert.ok(blindChange.paragraphs.join(" ").indexOf("not confirmed") !== -1);
+assert.ok(blindChange.share.indexOf("concession is not confirmed") !== -1);
+scanChange(blindChange, "blind concession");
+
+var bwChange = T.householdChange(bw, "blackAndWhite");
+eq(bwChange.outcome, "lessWithCaveat");
+assert.ok(bwChange.paragraphs.join(" ").indexOf("£60.50") !== -1);
+assert.ok(bwChange.paragraphs.join(" ").indexOf("£30 less") !== -1);
+scanChange(bwChange, "black and white");
+
+var freeChange = T.householdChange(free, "colour");
+eq(freeChange.outcome, "lessWithCaveat");
+assert.ok(freeChange.paragraphs.join(" ").indexOf("would still be free") !== -1);
+scanChange(freeChange, "free licence");
+
+var waiting = T.householdChange({ ok: false }, "colour");
+eq(waiting.ok, false);
+eq(waiting.outcome, "waiting");
+scanChange(waiting, "waiting");
 
 var noPrices = T.auditSpend([]);
 eq(noPrices.ok, true);
@@ -249,13 +270,15 @@ eq(T.auditSpend([{ id: "made-up", monthly: "1" }]).ok, false);
 var line = T.resultLine(netflixOnly, totals);
 assert.ok(line.indexOf("likely do not need a TV Licence") !== -1);
 assert.ok(line.indexOf("£19.98 a month") !== -1);
-assert.ok(line.indexOf("proposal, not law") !== -1);
+assert.ok(line.indexOf("£150 more") !== -1);
+assert.ok(line.indexOf("from £0 to £150") !== -1);
 noDash(line, "shareable result");
 
-var lineNoSpend = T.resultLine(live, noPrices);
+var lineNoSpend = T.resultLine(live, noPrices, "colour");
 assert.ok(lineNoSpend.indexOf("£180.00") !== -1);
 assert.ok(lineNoSpend.indexOf("I do not keep a price list") === -1);
-assert.ok(lineNoSpend.indexOf("proposal, not law") !== -1);
+assert.ok(lineNoSpend.indexOf("£30 less") !== -1);
+assert.ok(lineNoSpend.indexOf("£36 less") !== -1);
 noDash(lineNoSpend, "result without prices");
 
 var page = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
@@ -268,17 +291,23 @@ assert.ok(page.indexOf("FAQPage") !== -1);
 assert.ok(page.indexOf("WebApplication") !== -1);
 assert.ok(page.indexOf("£180.00") !== -1);
 assert.ok(page.indexOf("£60.50") !== -1);
-assert.ok(page.indexOf("Proposal, not law. Details unknown.") !== -1);
-assert.ok(page.indexOf("I will update this page when the White Paper is published.") !== -1);
-assert.ok(page.indexOf("General guidance, not legal advice") !== -1);
+assert.ok(page.indexOf("£186") !== -1);
+assert.ok(page.indexOf("£150") !== -1);
+assert.ok(page.indexOf("£30 less") !== -1);
+assert.ok(page.indexOf("£36 less") !== -1);
+assert.ok(page.indexOf("What changes in 2028?") !== -1);
+assert.ok(page.indexOf("A proposal. Parliament still has to pass it.") !== -1);
+assert.ok(page.indexOf("BBC £150 household fee: will you pay more or less? (2028 checker)") !== -1);
+assert.ok(page.indexOf("An estimate, not advice") !== -1);
+assert.ok(page.indexOf('"dateModified": "2026-12-16"') !== -1);
+assert.ok(page.indexOf("<!-- GOV.UK white paper link goes here -->") !== -1);
 assert.ok(page.indexOf("static.cloudflareinsights.com") === -1, "no analytics");
 assert.ok(page.indexOf("gumroad.com") === -1, "no ads");
 assert.ok(page.indexOf(T.FEES.sources.govLicence) !== -1);
 assert.ok(page.indexOf(T.FEES.sources.forYourHome) !== -1);
 assert.ok(page.indexOf(T.FEES.sources.leaflet) !== -1);
 assert.ok(page.indexOf(T.FEES.sources.noLicence) !== -1);
-assert.ok(page.indexOf(T.FEES.sources.telegraph) !== -1);
-assert.ok(page.indexOf(T.FEES.sources.times) !== -1);
+assert.ok(page.indexOf(T.FEES.sources.bbc) !== -1);
 assert.ok(page.indexOf("class=\"ps-top\"") !== -1);
 assert.ok(page.indexOf("class=\"ps-foot\"") !== -1);
 
@@ -292,10 +321,14 @@ var visible = page
 assert.ok(visible.indexOf("-") === -1, "visible copy has a hyphen: " + visible.slice(Math.max(0, visible.indexOf("-") - 40), visible.indexOf("-") + 40));
 assert.ok(visible.indexOf("£180.00") !== -1);
 assert.ok(visible.indexOf("not legal advice") !== -1);
+assert.ok(visible.indexOf("An estimate, not advice") !== -1);
+assert.ok(visible.indexOf("£60.50") !== -1);
+var llms = fs.readFileSync(path.join(__dirname, "../../llms.txt"), "utf8");
+assert.ok(llms.indexOf("https://e13ctr0n1c.github.io/tools/do-i-need-a-tv-licence/") !== -1, "llms.txt");
 
 var toolsIndex = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
 assert.ok(toolsIndex.indexOf("do-i-need-a-tv-licence/") !== -1, "tools index link");
 var sitemap = fs.readFileSync(path.join(__dirname, "../../sitemap.xml"), "utf8");
-assert.ok(sitemap.indexOf("https://e13ctr0n1c.github.io/tools/do-i-need-a-tv-licence/") !== -1, "sitemap");
+assert.ok(sitemap.indexOf("https://e13ctr0n1c.github.io/tools/do-i-need-a-tv-licence/</loc><lastmod>2026-12-16</lastmod>") !== -1, "sitemap date");
 
 console.log("tv-licence.test.js: all assertions passed");
