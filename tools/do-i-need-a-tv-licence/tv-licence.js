@@ -14,8 +14,10 @@
     arcPossiblePence: 750,
     proposal: {
       checkedOn: "2026-12-16",
+      whitePaperCheckedOn: "2026-12-18",
       april2027Pence: 18600,
       household2028Pence: 15000,
+      basicTierPence: 10000,
       source: "https://www.bbc.co.uk/news/articles/cqgklvze1lp2o"
     },
     sources: {
@@ -25,7 +27,9 @@
       waysToPay: "https://www.tvlicensing.co.uk/pay-for-your-tv-licence/ways-to-pay",
       govLicence: "https://www.gov.uk/find-licences/tv-licence",
       govFee: "https://www.gov.uk/government/news/cost-of-tv-licence-fee-set-for-202627",
-      bbc: "https://www.bbc.co.uk/news/articles/cqgklvze1lp2o"
+      bbc: "https://www.bbc.co.uk/news/articles/cqgklvze1lp2o",
+      whitePaper: "https://www.gov.uk/government/publications/our-national-broadcaster-personal-local-universal-the-bbc-royal-charter-review-white-paper",
+      pressRelease: "https://www.gov.uk/government/news/first-cut-to-licence-fee-in-history-brings-price-down-for-millions-of-households"
     }
   };
 
@@ -299,9 +303,10 @@
 
   function proposalNotes() {
     return [
-      "This is a proposal. Parliament still has to pass it. Concessions for 2028 are not confirmed yet.",
-      "The BBC reported that people who might struggle to pay will get help, and that enforcement would stay inside the existing system. I do not have the rules for that help.",
-      "A black and white licence is £60.50 under today's rules. The proposal does not set a separate black and white fee."
+      "This is a proposal. Parliament still has to pass it.",
+      "GOV.UK also proposes a £100 a year basic tier, less than £8.50 a month. Who can get it, and what it covers, will be decided in a consultation. That consultation will look at a targeted introductory offer for under 25s, people who cannot make full use of BBC services, and hardship funding provided by the BBC.",
+      "The GOV.UK press release says existing concessions will remain in place, so no one loses support they already receive.",
+      "A black and white licence is £60.50 under today's rules. The white paper does not set a separate black and white fee."
     ];
   }
 
@@ -326,7 +331,7 @@
     var colourLine = "You'd pay £30 less a year than £180, and £36 less a year than £186.";
     var zeroLine = "You'd pay £150 more a year, from £0 to £150.";
     var riseLine = "The BBC reported on 16 December 2026 that the colour fee is due to rise to £186 next year. I am counting that rise from April 2027.";
-    var planLine = "The government proposes a £150 a year fee for every household from 2028, the start of the new BBC charter, if Parliament passes it.";
+    var planLine = "The government proposes a £150 a year national media licence for every household from 1 January 2028, the start of the new BBC charter, if Parliament passes it.";
 
     if (!checkResult || !checkResult.ok) {
       base.ok = false;
@@ -369,18 +374,18 @@
       colourLine
     ];
     if (!fullColour) {
-      base.paragraphs.push("Those £30 and £36 figures are for a household that pays the full colour fee. Your answer today is not that full fee. Concessions for 2028 are not confirmed, so I am not moving today's concession onto the £150.");
+      base.paragraphs.push("Those £30 and £36 figures are for a household that pays the full colour fee. Your answer today is not that full fee. The press release says existing concessions remain, so I am not replacing yours with a £150 bill, and I am not inventing a new concession amount.");
     }
     if (bw) {
       base.paragraphs.push("Under today's rules the black and white fee is £60.50. I am not turning that into a 2028 price.");
     }
     if (checkResult.feePence === 0) {
-      base.paragraphs.push("The fee today can be £0. I am not saying the £150 household fee would still be free.");
+      base.paragraphs.push("The fee today can be £0. The press release says existing concessions remain, so I am not replacing that free licence with a £150 bill.");
     }
     base.paragraphs = base.paragraphs.concat(proposalNotes());
     base.share = fullColour
       ? "You'd pay £30 less a year than £180, and £36 less than £186, if Parliament passes the £150 household fee."
-      : "On a full colour licence you'd pay £30 less than £180 and £36 less than £186. Your concession is not confirmed for 2028, and Parliament still has to pass the £150 fee.";
+      : "On a full colour licence you'd pay £30 less than £180 and £36 less than £186. GOV.UK says existing concessions remain. Parliament still has to pass the £150 fee.";
     return base;
   }
 
