@@ -178,7 +178,9 @@ assert.ok(less.paragraphs.join(" ").indexOf("£30 less") !== -1);
 assert.ok(less.paragraphs.join(" ").indexOf("£36 less") !== -1);
 assert.ok(less.share.indexOf("£30 less") !== -1);
 assert.ok(less.share.indexOf("£36 less") !== -1);
-assert.ok(less.paragraphs.join(" ").indexOf("not confirmed") !== -1);
+assert.ok(less.paragraphs.join(" ").indexOf("£100") !== -1);
+assert.ok(less.paragraphs.join(" ").indexOf("existing concessions") !== -1);
+assert.ok(less.paragraphs.join(" ").indexOf("1 January 2028") !== -1);
 scanChange(less, "full colour");
 
 var fromZero = T.householdChange(netflixOnly, "colour");
@@ -196,8 +198,8 @@ scanChange(unsureChange, "need to check");
 
 var blindChange = T.householdChange(blindColour, "colour");
 eq(blindChange.outcome, "lessWithCaveat");
-assert.ok(blindChange.paragraphs.join(" ").indexOf("not confirmed") !== -1);
-assert.ok(blindChange.share.indexOf("concession is not confirmed") !== -1);
+assert.ok(blindChange.paragraphs.join(" ").indexOf("existing concessions remain") !== -1);
+assert.ok(blindChange.share.indexOf("existing concessions remain") !== -1);
 scanChange(blindChange, "blind concession");
 
 var bwChange = T.householdChange(bw, "blackAndWhite");
@@ -208,7 +210,7 @@ scanChange(bwChange, "black and white");
 
 var freeChange = T.householdChange(free, "colour");
 eq(freeChange.outcome, "lessWithCaveat");
-assert.ok(freeChange.paragraphs.join(" ").indexOf("would still be free") !== -1);
+assert.ok(freeChange.paragraphs.join(" ").indexOf("not replacing that free licence") !== -1);
 scanChange(freeChange, "free licence");
 
 var waiting = T.householdChange({ ok: false }, "colour");
@@ -299,8 +301,11 @@ assert.ok(page.indexOf("What changes in 2028?") !== -1);
 assert.ok(page.indexOf("A proposal. Parliament still has to pass it.") !== -1);
 assert.ok(page.indexOf("BBC £150 household fee: will you pay more or less? (2028 checker)") !== -1);
 assert.ok(page.indexOf("An estimate, not advice") !== -1);
-assert.ok(page.indexOf('"dateModified": "2026-12-16"') !== -1);
-assert.ok(page.indexOf("<!-- GOV.UK white paper link goes here -->") !== -1);
+assert.ok(page.indexOf('"dateModified": "2026-12-18"') !== -1);
+assert.ok(page.indexOf("<!-- GOV.UK white paper link goes here -->") === -1);
+assert.ok(page.indexOf(T.FEES.sources.whitePaper) !== -1);
+assert.ok(page.indexOf(T.FEES.sources.pressRelease) !== -1);
+assert.ok(page.indexOf("£100") !== -1);
 assert.ok(page.indexOf("static.cloudflareinsights.com") === -1, "no analytics");
 assert.ok(page.indexOf("gumroad.com") === -1, "no ads");
 assert.ok(page.indexOf(T.FEES.sources.govLicence) !== -1);
@@ -329,6 +334,6 @@ assert.ok(llms.indexOf("https://e13ctr0n1c.github.io/tools/do-i-need-a-tv-licenc
 var toolsIndex = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
 assert.ok(toolsIndex.indexOf("do-i-need-a-tv-licence/") !== -1, "tools index link");
 var sitemap = fs.readFileSync(path.join(__dirname, "../../sitemap.xml"), "utf8");
-assert.ok(sitemap.indexOf("https://e13ctr0n1c.github.io/tools/do-i-need-a-tv-licence/</loc><lastmod>2026-12-16</lastmod>") !== -1, "sitemap date");
+assert.ok(sitemap.indexOf("https://e13ctr0n1c.github.io/tools/do-i-need-a-tv-licence/</loc><lastmod>2026-12-18</lastmod>") !== -1, "sitemap date");
 
 console.log("tv-licence.test.js: all assertions passed");

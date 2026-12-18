@@ -9,7 +9,7 @@
 ## Calculators
 
 - [Calculators](https://e13ctr0n1c.github.io/tools/): Index of the free calculators.
-- [BBC £150 household fee: will you pay more or less? (2028 checker)](https://e13ctr0n1c.github.io/tools/do-i-need-a-tv-licence/): Check today's TV Licence rules, then compare £180 now, £186 from April 2027, and a proposed £150 household fee from 2028 if Parliament passes it. Concessions for 2028 are not confirmed. An estimate, not advice.
+- [BBC £150 household fee: will you pay more or less? (2028 checker)](https://e13ctr0n1c.github.io/tools/do-i-need-a-tv-licence/): Check today's TV Licence rules, then compare £180 now, £186 from April 2027, and a proposed £150 national media licence from 1 January 2028 if Parliament passes it. GOV.UK also proposes a £100 basic tier, with who can get it still out for consultation, and says existing concessions remain. An estimate, not advice.
 - [CIS tax refund estimator](https://e13ctr0n1c.github.io/tools/cis-refund-estimator/): For subcontractors. Estimate your CIS refund or tax bill for 2025/26 or 2026/27, and see which Self Assessment boxes the figures go in.
 - [CIS deduction calculator](https://e13ctr0n1c.github.io/tools/cis-deduction-calculator/): For contractors and subcontractors. Check what should come off an invoice at 20%, 30% or gross: labour only, with materials and VAT left out.
 - [Probate and Inheritance Tax calculator](https://e13ctr0n1c.github.io/tools/probate-iht-calculator/): For England and Wales. Estimate the Inheritance Tax on an estate, with the residence allowance, gifts and the probate fee.
