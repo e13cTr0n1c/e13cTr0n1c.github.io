@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self Assessment 2025/26 tax bill estimator | Plain Sums</title>
+  <meta name="description" content="Estimate your 2025/26 Self Assessment bill, the balancing payment due 31 January 2027, and payments on account for 2026/27. Whole bill estimator, not tax advice.">
+  <link rel="canonical" href="https://e13ctr0n1c.github.io/tools/self-assessment-tax-bill-estimator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="sitemap" type="application/xml" href="https://e13ctr0n1c.github.io/sitemap.xml">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Plain Sums">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://e13ctr0n1c.github.io/tools/self-assessment-tax-bill-estimator/">
+  <meta property="og:title" content="Self Assessment 2025/26 tax bill estimator | Plain Sums">
+  <meta property="og:description" content="Estimate your 2025/26 Self Assessment bill, the balancing payment due 31 January 2027, and payments on account for 2026/27. Whole bill estimator, not tax advice.">
+  <meta property="og:image" content="https://e13ctr0n1c.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Self Assessment 2025/26 tax bill estimator | Plain Sums">
+  <meta name="twitter:description" content="Estimate your 2025/26 Self Assessment bill, the balancing payment due 31 January 2027, and payments on account for 2026/27.">
+  <meta name="twitter:image" content="https://e13ctr0n1c.github.io/og-image.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Self Assessment 2025/26 tax bill estimator","url":"https://e13ctr0n1c.github.io/tools/self-assessment-tax-bill-estimator/","description":"Estimate the 2025/26 Self Assessment bill, the 31 January 2027 balancing payment and payments on account.","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","inLanguage":"en-GB","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"dateModified":"2026-12-31"}
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f6f2; --surface: #ffffff; --surface-2: #f1efe9; --border: #dcd8cf;
+      --field: #8a918c; --field-bg: #ffffff; --text: #1c2422; --muted: #55605b;
+      --accent: #0f6b4f; --accent-soft: #e3f0ea; --warning: #8a5300; --danger: #b3261e;
+      --radius: 10px; --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body { margin: 0; min-height: 100vh; font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.6; font-size: 16px; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    .crumbs { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.9rem; }
+    .crumbs a { text-decoration: none; }
+    h1 { font-size: clamp(1.55rem, 4vw, 2rem); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.5rem; line-height: 1.2; }
+    .lede { margin: 0; color: var(--muted); font-size: 1.05rem; max-width: 40em; }
+    .badge { display: inline-flex; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #6b4300; background: #fff4df; border: 1px solid #e8c98f; padding: 0.35rem 0.7rem; border-radius: 999px; margin-bottom: 0.85rem; }
+    .card, .prose { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem 1.25rem; margin-bottom: 1.25rem; }
+    .card h2 { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 1rem; }
+    .field { margin-bottom: 1.1rem; }
+    label { display: block; font-weight: 500; font-size: 0.925rem; margin-bottom: 0.4rem; }
+    .hint { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 400; margin-top: 0.25rem; }
+    .input-wrap { position: relative; display: flex; align-items: stretch; }
+    .prefix { display: flex; align-items: center; padding: 0 0.75rem; background: var(--surface-2); border: 1px solid var(--field); border-right: none; border-radius: 8px 0 0 8px; color: var(--muted); font-weight: 600; }
+    input[type="number"], input[type="date"], select { width: 100%; padding: 0.7rem 0.85rem; font: inherit; font-size: 16px; color: var(--text); background: var(--field-bg); border: 1px solid var(--field); border-radius: 8px; }
+    .input-wrap input { border-radius: 0 8px 8px 0; }
+    input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15, 107, 79, 0.25); outline: none; }
+    .check { display: flex; align-items: flex-start; gap: 0.55rem; font-weight: 500; margin: 0 0 0.55rem; cursor: pointer; }
+    .check input { margin-top: 0.28rem; width: 1rem; height: 1rem; accent-color: var(--accent); }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    .tabs button { flex: 1; padding: 0.7rem 0.8rem; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; font: inherit; cursor: pointer; }
+    .tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+    .ex-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.4rem; }
+    .ex { border: 1px solid var(--border); background: var(--surface-2); border-radius: 999px; padding: 0.35rem 0.7rem; font: inherit; font-size: 0.82rem; cursor: pointer; }
+    .results { border-color: var(--accent); }
+    .result-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+    .result-row:last-child { border-bottom: none; }
+    .result-label { color: var(--muted); font-size: 0.9rem; }
+    .result-value { font-family: var(--mono); font-size: 1.05rem; font-weight: 500; text-align: right; }
+    .result-row.highlight { margin-top: 0.35rem; padding: 1rem; background: #fdecea; border: 1px solid var(--danger); border-radius: 10px; }
+    .headline { padding: 1.1rem 1rem; border-radius: 10px; margin-bottom: 0.75rem; text-align: center; background: #fdecea; border: 1px solid var(--danger); }
+    .headline .h-label { display: block; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    .headline .h-value { display: block; font-family: var(--mono); font-size: 2rem; font-weight: 500; margin-top: 0.2rem; color: var(--danger); }
+    .headline .h-sub { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+    .disclaimer { background: #fff4df; border: 1px solid #e8c98f; border-radius: var(--radius); padding: 1rem 1.15rem; font-size: 0.875rem; margin-bottom: 1.25rem; }
+    .note { margin-top: 0.75rem; padding: 0.75rem 0.9rem; border-radius: 8px; font-size: 0.85rem; background: var(--surface-2); border-left: 3px solid var(--warning); }
+    .prose h2 { font-size: 1.2rem; margin: 0 0 0.75rem; }
+    .prose h3 { font-size: 1rem; margin: 1.25rem 0 0.35rem; }
+    .prose p, .prose li { color: var(--muted); }
+    .prose strong { color: var(--text); }
+    .prose ul, .prose ol { padding-left: 1.25rem; }
+    .src { font-size: 0.8rem; color: var(--muted); }
+    .related { display: grid; gap: 0.75rem; }
+    @media (min-width: 560px) { .related { grid-template-columns: 1fr 1fr; } }
+    .related a { display: block; padding: 0.9rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: var(--text); }
+    .related a span { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+    .page-foot { text-align: center; font-size: 0.8rem; color: var(--muted); }
+    [hidden] { display: none !important; }
+    @media (max-width: 559px) { .result-row { flex-direction: column; align-items: flex-start; } .result-value { text-align: left; } }
+  </style>
+  <link rel="stylesheet" href="../../assets/chrome.css">
+</head>
+<body>
+<header class="ps-top"><div class="ps-in"><a class="ps-brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f6b4f"/><rect x="8" y="11" width="16" height="3.2" rx="1.2" fill="#fff"/><rect x="8" y="18" width="16" height="3.2" rx="1.2" fill="#fff"/></svg><span>Plain Sums</span></a><nav aria-label="Main"><a href="../../">Home</a><a href="../../tools/" aria-current="page">Tools</a><a href="../../templates/">Templates</a><a href="../../about/">About</a></nav></div></header>
+  <div class="wrap">
+    <p class="dx-label"><b>Self Assessment</b><span>Whole bill estimator</span></p>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Plain Sums</a> › <a href="../">Tools</a> › Self Assessment tax bill estimator</nav>
+    <header>
+      <div class="badge" role="status">Estimate only. Not tax advice</div>
+      <h1>What is my 2025/26 Self Assessment bill, and what do I pay on 31 January?</h1>
+      <p class="lede">This is the whole bill estimator. I add Income Tax, Class 4 National Insurance and any student loan, take off tax already paid, then show the balancing payment, the first payment on account for 2026/27, and the total due by 31 January 2027. Nothing you type leaves your browser.</p>
+    </header>
+
+    <aside class="disclaimer" role="note">
+      <strong>General information, not tax advice. Not connected to HMRC.</strong>
+      I follow the 2025/26 rates on GOV.UK. I do not know every relief, loss or adjustment on your return. HMRC's figure is the one that counts.
+    </aside>
+
+    <div class="tabs" role="tablist" aria-label="Estimator sections">
+      <button type="button" id="tab-bill" role="tab" aria-selected="true" aria-controls="panel-bill">The bill</button>
+      <button type="button" id="tab-late" role="tab" aria-selected="false" aria-controls="panel-late">If it is late</button>
+    </div>
+
+    <div id="panel-bill">
+      <form id="calc-form" novalidate>
+        <section class="card" aria-labelledby="s1">
+          <h2 id="s1">1 · Your 2025/26 income</h2>
+          <div class="field"><label for="employment">Employment income</label><div class="input-wrap"><span class="prefix">£</span><input type="number" id="employment" inputmode="decimal" min="0" step="0.01" placeholder="30000"></div><span class="hint">Pay from your P60, after any salary sacrifice pension.</span></div>
+          <div class="field"><label for="paye">PAYE tax already paid</label><div class="input-wrap"><span class="prefix">£</span><input type="number" id="paye" inputmode="decimal" min="0" step="0.01" placeholder="3486"></div><span class="hint">Tax taken through your tax code. I use this for the 80% test.</span></div>
+          <div class="field"><label for="selfEmployed">Self employed profit</label><div class="input-wrap"><span class="prefix">£</span><input type="number" id="selfEmployed" inputmode="decimal" min="0" step="0.01" placeholder="20000"></div><span class="hint">Profit after expenses. Class 4 is charged on this profit only.</span></div>
+          <div class="field"><label for="property">Property profit</label><div class="input-wrap"><span class="prefix">£</span><input type="number" id="property" inputmode="decimal" min="0" step="0.01" placeholder="0"></div><span class="hint">UK property profit. Landlords do not pay Class 4 on rent.</span></div>
+          <div class="field"><label for="savings">Savings interest</label><div class="input-wrap"><span class="prefix">£</span><input type="number" id="savings" inputmode="decimal" min="0" step="0.01" placeholder="0"></div></div>
+          <div class="field"><label for="dividends">Dividends</label><div class="input-wrap"><span class="prefix">£</span><input type="number" id="dividends" inputmode="decimal" min="0" step="0.01" placeholder="0"></div></div>
+          <p class="hint">Try an example:</p>
+          <div class="ex-row">
+            <button type="button" class="ex" data-ex="mixed">Salary plus profit</button>
+            <button type="button" class="ex" data-ex="scotland">Scottish profit £30,000</button>
+            <button type="button" class="ex" data-ex="under">Bill under £1,000</button>
+            <button type="button" class="ex" data-ex="source">Mostly PAYE</button>
+            <button type="button" class="ex" data-ex="invest">Dividends and savings</button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="s2">
+          <h2 id="s2">2 · Reliefs, Scotland and student loan</h2>
+          <div class="field"><label for="pensionPaid">Pension contributions you paid (relief at source)</label><div class="input-wrap"><span class="prefix">£</span><input type="number" id="pensionPaid" inputmode="decimal" min="0" step="0.01" placeholder="0"></div><span class="hint">The amount you paid. I gross it up by the basic 20% already added by the pension firm, then extend the basic rate band.</span></div>
+          <div class="field"><label for="giftAid">Gift Aid donations</label><div class="input-wrap"><span class="prefix">£</span><input type="number" id="giftAid" inputmode="decimal" min="0" step="0.01" placeholder="0"></div><span class="hint">The amount you gave. The charity claims 25p for each £1. I extend the basic rate band by the gross gift.</span></div>
+          <label class="check" for="scottish"><input type="checkbox" id="scottish"> I am a Scottish taxpayer</label>
+          <span class="hint">Scottish rates apply to wages, profit and rent. Savings and dividends still use the rest of the UK rates.</span>
+          <div class="field" style="margin-top:1rem"><label for="plan">Student loan plan</label>
+            <select id="plan">
+              <option value="none">No student loan</option>
+              <option value="plan1">Plan 1</option>
+              <option value="plan2">Plan 2</option>
+              <option value="plan4">Plan 4</option>
+              <option value="plan5" disabled>Plan 5 (repayments start April 2026)</option>
+            </select>
+          </div>
+          <label class="check" for="postgrad"><input type="checkbox" id="postgrad"> I also have a Postgraduate Loan</label>
+          <div class="field"><label for="loanPaid">Student loan already taken from pay <span class="hint">Optional</span></label><div class="input-wrap"><span class="prefix">£</span><input type="number" id="loanPaid" inputmode="decimal" min="0" step="0.01" placeholder="0"></div></div>
+          <label class="check" for="voluntaryClass2"><input type="checkbox" id="voluntaryClass2"> I want to pay voluntary Class 2 (only if profit is under £6,845)</label>
+        </section>
+
+        <section class="card" aria-labelledby="s3">
+          <h2 id="s3">3 · Payments already made</h2>
+          <div class="field"><label for="poaPaid">Payments on account already made for 2025/26</label><div class="input-wrap"><span class="prefix">£</span><input type="number" id="poaPaid" inputmode="decimal" min="0" step="0.01" placeholder="0"></div><span class="hint">The 31 January 2026 and 31 July 2026 payments towards this year. Leave blank if this is your first return.</span></div>
+          <label class="check" for="incomeDropped"><input type="checkbox" id="incomeDropped"> I expect 2026/27 income to be lower</label>
+        </section>
+      </form>
+
+      <section class="card results" aria-live="polite" id="results">
+        <h2>Your estimate</h2>
+        <div class="headline"><span class="h-label">Due by 31 January 2027</span><span class="h-value" id="out-jan">Not yet</span><span class="h-sub" id="out-sub"></span></div>
+        <p class="note" id="out-msg">Enter at least one income figure to estimate the bill.</p>
+        <div id="out-body" hidden>
+          <div class="result-row"><span class="result-label">Income Tax</span><span class="result-value" id="out-it"></span></div>
+          <div class="result-row"><span class="result-label">Class 4 National Insurance</span><span class="result-value" id="out-c4"></span></div>
+          <div class="result-row"><span class="result-label">Class 2 National Insurance payable</span><span class="result-value" id="out-c2"></span></div>
+          <div class="result-row"><span class="result-label">Student loan still to pay</span><span class="result-value" id="out-loan"></span></div>
+          <div class="result-row"><span class="result-label">PAYE tax already paid</span><span class="result-value" id="out-paye"></span></div>
+          <div class="result-row"><span class="result-label">2025/26 Self Assessment bill</span><span class="result-value" id="out-bill"></span></div>
+          <div class="result-row"><span class="result-label">Payments on account already made</span><span class="result-value" id="out-poa-paid"></span></div>
+          <div class="result-row"><span class="result-label">Balancing payment due 31 January 2027</span><span class="result-value" id="out-balancing"></span></div>
+          <div class="result-row"><span class="result-label">First 2026/27 payment on account, 31 January 2027</span><span class="result-value" id="out-poa1"></span></div>
+          <div class="result-row highlight"><span class="result-label">Total to pay by 31 January 2027</span><span class="result-value" id="out-jan-row"></span></div>
+          <div class="result-row"><span class="result-label">Second payment on account, 31 July 2027</span><span class="result-value" id="out-jul"></span></div>
+          <p class="note" id="out-rule"></p>
+          <p class="note" id="out-c2-note"></p>
+        </div>
+        <div class="note" id="sa303" hidden>
+          <p id="sa303-text"></p>
+          <p><a href="https://www.gov.uk/understand-self-assessment-bill/payments-on-account" target="_blank" rel="noopener">GOV.UK: reduce your payments on account</a></p>
+        </div>
+      </section>
+    </div>
+
+    <div id="panel-late" hidden>
+      <form id="late-form" class="card" novalidate>
+        <h2>If the return or the January payment is late</h2>
+        <p class="hint">I use the 31 January total from the bill tab. You can change it. Late payment interest uses the shared HMRC rate table. The current late payment rate is 8% from 24 November 2026. GOV.UK has not announced a further change dated in early 2027. The next Bank of England decision is 4 February 2027.</p>
+        <div class="field"><label for="late-amount">Tax due on 31 January 2027</label><div class="input-wrap"><span class="prefix">£</span><input type="number" id="late-amount" inputmode="decimal" min="0" step="0.01"></div></div>
+        <div class="field"><label for="late-liability">Self Assessment bill, if different</label><div class="input-wrap"><span class="prefix">£</span><input type="number" id="late-liability" inputmode="decimal" min="0" step="0.01"></div><span class="hint">The 6 and 12 month filing penalties use this figure.</span></div>
+        <label class="check" for="late-not-filed"><input type="checkbox" id="late-not-filed"> I have not filed yet</label>
+        <div class="field"><label for="late-filed">Date you filed online</label><input type="date" id="late-filed"></div>
+        <label class="check" for="late-not-paid"><input type="checkbox" id="late-not-paid"> I have not paid yet</label>
+        <div class="field"><label for="late-paid">Date you paid</label><input type="date" id="late-paid"></div>
+      </form>
+      <section class="card results" aria-live="polite">
+        <h2>Late estimate</h2>
+        <p class="note" id="late-msg" hidden></p>
+        <div id="late-body" hidden>
+          <div class="result-row"><span class="result-label">Late filing penalties</span><span class="result-value" id="late-filing"></span></div>
+          <div class="result-row"><span class="result-label">Late payment penalties</span><span class="result-value" id="late-payment"></span></div>
+          <div class="result-row"><span class="result-label">Late payment interest</span><span class="result-value" id="late-interest"></span></div>
+          <div class="result-row highlight"><span class="result-label">Penalties and interest</span><span class="result-value" id="late-total"></span></div>
+          <p class="note" id="late-next"></p>
+        </div>
+        <p class="hint">For the full timeline, use my <a href="../self-assessment-late-penalty-calculator/">Self Assessment late penalty calculator</a>.</p>
+      </section>
+    </div>
+
+    <section class="prose" id="worked">
+      <h2>A worked example</h2>
+      <p>Salary £30,000, tax already paid £3,486, self employed profit £20,000. Total income £50,000. After the £12,570 Personal Allowance, £37,430 is taxed at 20%, which is £7,486. Class 4 on the profit is £445.80. Class 2 is treated as paid. After PAYE the Self Assessment bill is £4,445.80. Each payment on account is £2,222.90. I pay £6,668.70 by 31 January 2027, then £2,222.90 by 31 July 2027.</p>
+    </section>
+
+    <section class="prose" id="how">
+      <h2>How I work out the whole bill</h2>
+      <ol>
+        <li>I add employment, self employed profit and property profit, then savings, then dividends. I take off the Personal Allowance, which falls by £1 for every £2 of income over £100,000.</li>
+        <li>Scottish rates apply only to wages, profit and rent. Savings and dividends use the rest of the UK rates, including for a Scottish taxpayer.</li>
+        <li>Savings can use the starting rate of up to £5,000 and the Personal Savings Allowance. Dividends use the £500 allowance, then 8.75%, 33.75% or 39.35%.</li>
+        <li>Class 4 is 6% on self employed profit from £12,570 to £50,270, then 2%. If profit is at least £6,845, Class 2 is treated as paid and nothing is added.</li>
+        <li>A student loan is 9% of income over the plan threshold. Unearned income counts only if savings and dividends together are over £2,000. The loan is in the balancing payment. It is not in payments on account.</li>
+        <li>Payments on account are half of this year's Self Assessment Income Tax and Class 4 bill. None are due if that bill is under £1,000, or if more than 80% of the tax was collected outside Self Assessment.</li>
+      </ol>
+    </section>
+
+    <section class="prose" id="sources">
+      <h2>The figures I use</h2>
+      <ul>
+        <li>Personal Allowance £12,570, reduced over £100,000. Basic rate band £37,700. Higher rate to £125,140. Dividend allowance £500. Dividend rates 8.75%, 33.75% and 39.35%. Starting rate for savings £5,000. <a href="https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past">GOV.UK Income Tax rates</a>.</li>
+        <li>Scottish 2025/26 bands: starter £2,827 at 19%, basic to £14,921 at 20%, intermediate to £31,092 at 21%, higher to £62,430 at 42%, advanced to £125,140 at 45%, top 48%. <a href="https://www.gov.uk/scottish-income-tax/2025-to-2026-tax-year">GOV.UK Scottish Income Tax 2025 to 2026</a>.</li>
+        <li>Personal Savings Allowance £1,000, £500 or £0. <a href="https://www.gov.uk/apply-tax-free-interest-on-savings/how-much-is-tax-free">GOV.UK tax on savings interest</a>.</li>
+        <li>Class 4: lower profits limit £12,570, upper profits limit £50,270, 6% then 2%. Class 2 small profits threshold £6,845, voluntary rate £3.50 a week. <a href="https://www.gov.uk/government/publications/rates-and-allowances-national-insurance-contributions/rates-and-allowances-national-insurance-contributions">GOV.UK National Insurance rates</a>.</li>
+        <li>From 6 April 2024, Class 2 is treated as paid when profits are at least the small profits threshold. <a href="https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim71150">NIM71150</a>.</li>
+        <li>Student loan 2025/26 thresholds: Plan 1 £26,065, Plan 2 £28,470, Plan 4 £32,745, Postgraduate Loan £21,000. Plan 5 repayments start April 2026. <a href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2025-to-2026">GOV.UK employer rates 2025 to 2026</a>.</li>
+        <li>Payments on account: none if last year's bill was under £1,000, or if more than 80% of the tax was collected outside Self Assessment. Reduce them online or with form SA303. <a href="https://www.gov.uk/understand-self-assessment-bill/payments-on-account">GOV.UK payments on account</a>.</li>
+        <li>Online return and payment deadline 31 January 2027. Second payment on account 31 July 2027. <a href="https://www.gov.uk/self-assessment-tax-returns/deadlines">GOV.UK deadlines</a>.</li>
+        <li>Late filing: £100, then £10 a day up to £900, then 5% or £300. Late payment: 5% at 30 days, 6 months and 12 months. <a href="https://www.gov.uk/self-assessment-tax-returns/penalties">GOV.UK penalties</a>.</li>
+        <li>Late payment interest 8% from 24 November 2026. <a href="https://www.gov.uk/government/publications/rates-and-allowances-hmrc-interest-rates-for-late-and-early-payments/rates-and-allowances-hmrc-interest-rates">GOV.UK HMRC interest rates</a>.</li>
+      </ul>
+      <p class="src">Checked on GOV.UK on <time datetime="2026-12-31">31 December 2026</time>.</p>
+    </section>
+
+    <section class="prose" id="next">
+      <h2>What to gather, and other tools</h2>
+      <p>If you had CIS tax taken off, use the <a href="/tools/cis-refund-estimator/">CIS refund estimator</a>.</p>
+      <!-- CHECKLIST_URL_PLACEHOLDER: no live product URL for the 31 January Self Assessment Checklist (£3.49) exists in this repo. Do not invent a URL. -->
+      <p>The 31 January Self Assessment Checklist (£3.49) is not linked yet. A product URL will go here once it is published.</p>
+      <p>If you already know the bill and only want the January and July split, use the <a href="../self-assessment-payments-on-account-calculator/">payments on account calculator</a>.</p>
+    </section>
+
+    <section class="prose" id="related">
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="../self-assessment-payments-on-account-calculator/">Payments on account calculator<span>The January and July split, once you already know the bill.</span></a>
+        <a href="../self-assessment-late-penalty-calculator/">Late penalty calculator<span>Filing penalties, payment penalties and interest, with the full timeline.</span></a>
+        <a href="../hmrc-late-payment-interest-calculator/">HMRC late payment interest<span>Day by day interest. This page uses that same rate table.</span></a>
+        <a href="../side-hustle-tax-calculator/">Side hustle tax calculator<span>Tax and Class 4 on side profit on top of a salary.</span></a>
+        <a href="../take-home-pay-calculator/">Take home pay calculator<span>2026/27 pay after tax, National Insurance and student loan.</span></a>
+        <a href="../scottish-landlord-tax-calculator/">Scottish landlord tax calculator<span>Scottish rates on rental profit, including the proposed 2027/28 property rates.</span></a>
+        <a href="../cis-refund-estimator/">CIS refund estimator<span>For subcontractors with CIS tax taken off.</span></a>
+        <a href="../">All free UK money tools<span>Each one links to the GOV.UK rules it uses.</span></a>
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      <p>Sources cited above. Checked on <time datetime="2026-12-31">31 December 2026</time>. <a href="../">More tools</a>. Built by <a href="../../about/">Arthur Jones</a></p>
+      <p>General information, not tax advice. Not connected to HMRC.</p>
+    </footer>
+  </div>
+<footer class="ps-foot"><div class="ps-in"><nav aria-label="Site"><a href="../../about/">About</a><a href="../../privacy/">Privacy</a><a href="../../cookies/">Cookies</a><a href="../../terms/">Terms</a><a href="../../disclaimer/">Disclaimer</a></nav><p>Free UK calculators and spreadsheet templates. Estimates, not tax advice. Not affiliated with HMRC.</p><p>&copy; 2026 Arthur Jones</p></div></footer>
+  <script src="../hmrc-late-payment-interest-calculator/rates.js"></script>
+  <script src="../hmrc-late-payment-interest-calculator/hmrc-interest.js"></script>
+  <script src="../self-assessment-late-penalty-calculator/penalties.js"></script>
+  <script src="bill.js"></script>
+  <script src="app.js"></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "50becbbfccc84869ae6ea32a24a32453"}'></script>
+</body>
+</html>
