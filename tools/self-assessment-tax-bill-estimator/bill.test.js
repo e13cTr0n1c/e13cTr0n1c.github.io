@@ -173,7 +173,9 @@ eq(late.payment.dates.first, "2027-03-02");
 var page = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 assert.ok(page.indexOf("General information, not tax advice. Not connected to HMRC.") !== -1);
 assert.ok(page.indexOf("/tools/cis-refund-estimator/") !== -1);
-assert.ok(page.indexOf("CHECKLIST_URL_PLACEHOLDER") !== -1);
+assert.ok(page.indexOf("<!-- CHECKLIST_URL_PLACEHOLDER:") !== -1, "checklist HTML comment");
+assert.ok(page.indexOf("is not linked yet") === -1, "no visible missing checklist line");
+assert.ok(page.indexOf("A product URL will go here") === -1, "no visible missing product URL line");
 assert.ok(page.indexOf("31 December 2026") !== -1);
 assert.ok(!/[—–]/.test(page), "no em or en dashes in the page");
 
